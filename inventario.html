@@ -96,6 +96,9 @@ function copiarLink(btn){
 function norm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 function fechaOrd(h){if(h.d)return h.d;var f=h.f||'';var m=f.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');return f;}
 function limpiar(){document.getElementById('q').value='';document.getElementById('fop').value='';document.getElementById('ft').value='';filtrar();}
+var ARCHIVO=/[?&]archivo=1/.test(location.search);
+if(!ARCHIVO){P=P.filter(function(h){return h.e!='vendida';});H=H.filter(function(h){return h.e!='vendida';});}
+else{document.title+=' · Archivo (vendidas visibles)';}
 function precio(h){var m=(h.p||'').replace(/,/g,'').match(/[0-9]+(\.[0-9]+)?/);return m?parseFloat(m[0]):0;}
 function ordenada(a){
  var o=document.getElementById('ford')?document.getElementById('ford').value:'rec';
